@@ -67,6 +67,14 @@ def python_path() -> str:
         search_paths.append(conda_python_path)
 
     if platform.system() == "Darwin":
+        # The QGIS app launcher sets PYTHONHOME for the bundled interpreter.
+        launcher = qgis_path / "python"
+        if (
+            qgis_path.parts[-2:] == ("Contents", "MacOS")
+            and launcher.is_file()
+        ):
+            return str(launcher)
+
         search_paths.append(qgis_path / "bin")  # brew
 
     python_executable = None
